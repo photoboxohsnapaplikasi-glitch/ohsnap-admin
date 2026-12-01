@@ -1,8 +1,8 @@
 # 🛠️ OH SNAP! Photobox — Dashboard Admin
 
-Dashboard untuk mengelola seluruh konten website **OH SNAP! Photobox** ([web.ohsnap.id](https://web.ohsnap.id)) dan memantau permintaan *Resend Softcopy* tanpa menyentuh kode.
+Dashboard untuk mengelola seluruh konten website **OH SNAP! Photobox** ([ohsnap.id](https://ohsnap.id)) dan memantau permintaan *Resend Softcopy* tanpa menyentuh kode.
 
-- **Alamat:** `https://admin.ohsnap.web.id` (halaman login) → `/admin/...` (dashboard)
+- **Alamat:** `https://admin.ohsnap.id` (halaman login) → `/admin/...` (dashboard)
 - **Repo pasangan:** website publik ada di repo terpisah, **ohsnap-frontend**.
 - **Teknologi:** HTML + JavaScript murni (tanpa framework/build), satu *serverless function* Vercel untuk login, Supabase (database, penyimpanan media, Realtime), Google Apps Script + Google Spreadsheet + Google Drive (data Resend Softcopy), Cloudflare Turnstile (anti-bot login).
 
