@@ -1,8 +1,8 @@
 # 🛠️ OH SNAP! Photobox — Dashboard Admin
 
-Dashboard untuk mengelola seluruh konten website **OH SNAP! Photobox** ([web.ohsnap.id](https://web.ohsnap.id)) dan memantau permintaan *Resend Softcopy* tanpa menyentuh kode.
+Dashboard untuk mengelola seluruh konten website **OH SNAP! Photobox** ([ohsnap.id](https://ohsnap.id)) dan memantau permintaan *Resend Softcopy* tanpa menyentuh kode.
 
-- **Alamat:** `https://admin.ohsnap.web.id` (halaman login) → `/admin/...` (dashboard)
+- **Alamat:** `https://admin.ohsnap.id` (halaman login) → `/admin/...` (dashboard)
 - **Repo pasangan:** website publik ada di repo terpisah, **ohsnap-frontend**.
 - **Teknologi:** HTML + JavaScript murni (tanpa framework/build), satu *serverless function* Vercel untuk login, Supabase (database, penyimpanan media, Realtime), Google Apps Script + Google Spreadsheet + Google Drive (data Resend Softcopy), Cloudflare Turnstile (anti-bot login).
 
@@ -128,7 +128,7 @@ Tabel permintaan memuat: tanggal/jam masuk, tanggal/jam foto, nama, nomor HP, em
 | `SUPABASE_URL` | Alamat proyek Supabase |
 | `SUPABASE_SERVICE_ROLE_KEY` | Kunci rahasia server Supabase (hanya dipakai `api/login.js`) |
 
-**Di kode (aman dipublikasikan):** kunci publik Supabase dan alamat Web App Apps Script berada di `cms-cloud.js`; *site key* Turnstile berada di `index.html`. Widget Turnstile login harus mencantumkan hostname `admin.ohsnap.web.id`.
+**Di kode (aman dipublikasikan):** kunci publik Supabase dan alamat Web App Apps Script berada di `cms-cloud.js`; *site key* Turnstile berada di `index.html`. Widget Turnstile login harus mencantumkan hostname `admin.ohsnap.id`.
 
 **Google Apps Script:** kode ada di proyek Apps Script terpisah (bukan di repo ini). Pengaturan rahasianya ada di *Script Properties* proyek tersebut.
 
