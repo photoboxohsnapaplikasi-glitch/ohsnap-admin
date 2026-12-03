@@ -389,7 +389,7 @@
             </div>
         </div>
         <div class="sidebar-footer">
-            <a href="https://web.ohsnap.id" id="viewFrontendLink" target="_blank" rel="noopener noreferrer" class="btn-view-site">Lihat Website</a>
+            <a href="https://ohsnap.id" id="viewFrontendLink" target="_blank" rel="noopener noreferrer" class="btn-view-site">Lihat Website</a>
             <button class="btn-logout" onclick="logoutAdmin()">Keluar</button>
         </div>
     </aside>
@@ -1722,8 +1722,13 @@
             initAllRenders();
             showToast('⏳ Mengunggah foto ke Cloud Storage...');
             try {
-                // Ukuran 800px untuk kartu agar tajam sekaligus hemat kuota bandwidth Supabase
-                const publicUrl = await uploadImageToCloud(file, 720, 0.76);
+                // Suasana Studio: resolusi & kualitas dinaikkan agar tidak terlihat kekompresi,
+                // tetap diencode WebP agar ukuran file di storage Supabase tidak membengkak.
+                // Seksi lain (Promo, Frame, Layanan, Lokasi) tetap pakai ukuran lama, tidak diubah.
+                const isStudioImg = (arrName === 'studios');
+                const publicUrl = isStudioImg
+                    ? await uploadImageToCloud(file, 1920, 0.92)
+                    : await uploadImageToCloud(file, 720, 0.76);
                 const curIdx = findItemByUid(arrName, itemUid);
                 if (curIdx < 0) {
                     await OhSnapCloud.removeFile(publicUrl);
@@ -2000,9 +2005,17 @@
                     ? `<div class="media-preview-box" style="margin-top:6px;"><span>Link tujuan aktif</span></div>`
                     : '';
 
+                const isThumbBase64 = v.thumb && v.thumb.startsWith('data:image');
+                const thumbDisplayVal = isThumbBase64 ? '' : (v.thumb || '');
+                const thumbPlaceholderVal = isThumbBase64 ? 'Thumbnail tersimpan' : 'URL thumbnail atau pilih file gambar';
+                const thumbPreviewHtml = isUp
+                    ? ''
+                    : ((v.thumb && v.thumb.trim() !== '') ? `<div class="media-preview-box"><img src="${escAttr(v.thumb)}" loading="lazy" decoding="async" onerror="this.style.display='none'"><span>Thumbnail aktif</span></div>` : '');
+
                 cards.push(`<div class="item-card"><h4><span>Video #${i+1}</span><div style="display:flex;gap:6px;align-items:center;">${navHtml}<button class="btn-remove" ${lockAttr} onclick="removeVideo(${i})">Hapus</button></div></h4>
                     <div class="form-group"><label>Judul</label><input type="text" value="${escAttr(v.title || '')}" oninput="cmsData.videos[${i}].title=this.value; persistData();"></div>
                     <div class="form-group"><label>Video</label><div class="input-with-clear"><input type="text" value="${escAttr(inputVal)}" placeholder="${escAttr(inputPlaceholder)}" oninput="cmsData.videos[${i}].url=this.value.trim(); persistData();"><button type="button" class="btn-clear-input" ${lockAttr} onclick="clearArrayImg('videos','${escAttr(uid)}','url')">&times;</button></div><input type="file" accept="video/mp4,video/*" ${lockAttr} style="margin-top:6px;" onchange="uploadVideoFile(this,'videos','${escAttr(uid)}','url')">${previewBadge}</div>
+                    <div class="form-group"><label>Thumbnail</label><div class="input-with-clear"><input type="text" value="${escAttr(thumbDisplayVal)}" placeholder="${escAttr(thumbPlaceholderVal)}" oninput="cmsData.videos[${i}].thumb=this.value.trim(); persistData();"><button type="button" class="btn-clear-input" ${lockAttr} onclick="clearArrayImg('videos','${escAttr(uid)}','thumb')">&times;</button></div><input type="file" accept="image/*" ${lockAttr} style="margin-top:6px;" onchange="uploadArrayImg(this,'videos','${escAttr(uid)}','thumb')">${thumbPreviewHtml}</div>
                     <div class="form-group" style="margin-bottom:0;"><label>Link Tujuan</label><div class="input-with-clear"><input type="text" value="${escAttr(linkTargetVal)}" placeholder="https://..." oninput="cmsData.videos[${i}].linkUrl=this.value.trim(); persistData();"><button type="button" class="btn-clear-input" onclick="cmsData.videos[${i}].linkUrl=''; persistData(); renderVideos();">&times;</button></div>${linkTargetBadge}</div></div>`);
             });
             c.innerHTML = cards.join('');
