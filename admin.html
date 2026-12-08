@@ -416,7 +416,6 @@
             <div class="form-group" style="max-width: 300px;">
                 <label>Halaman</label>
                 <select id="bannerPageSelect" onchange="onBannerPageChange()">
-                    <option value="home">Home</option>
                     <option value="about">About Our Story</option>
                     <option value="layanan">Layanan</option>
                     <option value="frame">Frame</option>
@@ -1150,7 +1149,8 @@
 
         let cmsData = loadSavedCMS();
         let serverAdminList = [];
-        let activeBannerPageKey = sessionStorage.getItem('activeBannerPage') || 'home';
+        let activeBannerPageKey = sessionStorage.getItem('activeBannerPage') || 'about';
+        if (activeBannerPageKey === 'home') activeBannerPageKey = 'about';
         let autoCloudSyncTimer = null;
         let isCloudReady = false;
         let lastKnownCloudTime = 0;
@@ -1356,8 +1356,6 @@
                 const c = cmsData.colors || {};
                 const hexOk = (v) => !v || /^#[0-9A-Fa-f]{6}$/.test(v);
                 if (!hexOk(c.primary) || !hexOk(c.secondary) || !hexOk(c.bg) || !hexOk(c.footer)) return true;
-                const homeTitle = (cmsData.banners && cmsData.banners.home) ? String(cmsData.banners.home.titleId || '').trim() : '';
-                if (!homeTitle) return true;
                 if (Array.isArray(cmsData.services) && cmsData.services.some(s => !String(s.titleId || '').trim() || !String(s.price || '').trim())) return true;
                 if (Array.isArray(cmsData.locations) && cmsData.locations.some(l => !String(l.name || '').trim())) return true;
             } catch (e) {}
